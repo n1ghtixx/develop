@@ -320,6 +320,43 @@
       background: linear-gradient(135deg, var(--sapphire), var(--emerald));
     }
 
+
+    .desc-field-wrap {
+      margin-top: 14px;
+      margin-bottom: 14px;
+    }
+
+    .desc-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .desc-textarea {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      background: rgba(7, 11, 20, 0.88);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .desc-textarea:focus {
+      border-color: var(--sky);
+    }
+
+    .desc-textarea::placeholder {
+      color: #64748b;
+    }
+
     footer {
       margin-top: 40px;
       padding-top: 18px;
@@ -414,6 +451,14 @@
             <button type="button" class="opt-btn" data-price="800" data-name="лендинг">лендинг · 800 ₽</button>
             <button type="button" class="opt-btn" data-price="700" data-name="интерактив / мини-игра">интерактив / мини-игра · 700 ₽</button>
           </div>
+          <div class="desc-field-wrap">
+            <label class="desc-label" for="orderDesc">описание заказа (пожелания, стиль, ссылки, сроки)</label>
+            <textarea
+              id="orderDesc"
+              class="desc-textarea"
+              placeholder="напиши коротко, какой сайт нужен, какие блоки добавить и что важно учесть..."
+            ></textarea>
+          </div>
           <div class="calc-bottom">
             <div>
               <div class="price-label" id="selectedLabel">выбрано: сайт-визитка</div>
@@ -440,19 +485,34 @@
     const selectedLabel = document.getElementById('selectedLabel');
     const totalPrice = document.getElementById('totalPrice');
     const orderLink = document.getElementById('orderLink');
+    const orderDesc = document.getElementById('orderDesc');
+
+    let currentName = 'сайт-визитка';
+    let currentPrice = '500';
+
+    function syncOrderLink() {
+      const descText = (orderDesc ? orderDesc.value.trim() : '');
+      const baseMsg = `привет! хочу заказать: ${currentName} (${currentPrice} ₽)`;
+      const fullMsg = descText ? `${baseMsg}\nописание: ${descText}` : baseMsg;
+      orderLink.href = `https://t.me/n1ghtixx?text=${encodeURIComponent(fullMsg)}`;
+    }
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
         buttons.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        const name = btn.dataset.name;
-        const price = btn.dataset.price;
-        selectedLabel.textContent = `выбрано: ${name}`;
-        totalPrice.textContent = `${price} ₽`;
-        const msg = encodeURIComponent(`привет! хочу заказать: ${name} (${price} ₽)`);
-        orderLink.href = `https://t.me/n1ghtixx?text=${msg}`;
+        currentName = btn.dataset.name;
+        currentPrice = btn.dataset.price;
+        selectedLabel.textContent = `выбрано: ${currentName}`;
+        totalPrice.textContent = `${currentPrice} ₽`;
+        syncOrderLink();
       });
     });
+
+    if (orderDesc) {
+      orderDesc.addEventListener('input', syncOrderLink);
+    }
+    syncOrderLink();
   </script>
 </body>
 </html>
