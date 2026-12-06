@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>n1ghtixx · персональные работы и заказы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: rgba(16, 17, 22, 0.94);
+      --surface-2: rgba(25, 27, 35, 0.98);
+      --border: rgba(255, 255, 255, 0.13);
+      --border-strong: rgba(255, 255, 255, 0.32);
+      --text: #ffffff;
+      --muted: #a1a3ae;
+      --accent: #d71921;
+      --accent-soft: rgba(215, 25, 33, 0.17);
+      --highlight: #ffffff;
+      --radius: 24px;
+      --dot-pattern: radial-gradient(circle at 10% 4%, rgba(255, 255, 255, 0.07), transparent 40%),
+                     radial-gradient(circle at 92% 8%, rgba(215, 25, 33, 0.10), transparent 42%),
+                     radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      --dot-size: auto, auto, 18px 18px;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    body[data-theme="classic"] {
+      --bg: #070b14;
+      --surface: rgba(13, 21, 40, 0.94);
+      --surface-2: rgba(18, 29, 54, 0.98);
+      --border: rgba(56, 189, 248, 0.24);
+      --border-strong: rgba(56, 189, 248, 0.50);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --highlight: #eab308;
+      --dot-pattern: radial-gradient(circle at 20% 10%, rgba(37, 99, 235, 0.22), transparent 46%),
+                     radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.14), transparent 46%);
+      --dot-size: auto;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image: var(--dot-pattern);
+      background-size: var(--dot-size);
+      color: var(--text);
+      font-family: var(--font-sans);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 22px 18px 60px;
+    }
+
+    .nothing-widget {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      transition: border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    body[data-theme="nothing"] .nothing-widget::before {
+      content: "";
+      position: absolute;
+      top: 13px;
+      right: 15px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      box-shadow: 10px 0 0 rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding: 18px 22px;
+    }
+
+    .brand-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      display: inline-block;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 10px 15px;
+      border-radius: 13px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--text);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-accent {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-right: 28px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .hero-title {
+      font-size: 1.78rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 12px;
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    .kpi-box strong {
+      display: block;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .kpi-box span {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .promo-banner {
+      border-color: var(--accent);
+      background: linear-gradient(150deg, var(--surface), var(--surface-2));
+      margin-bottom: 18px;
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+      margin-top: 10px;
+    }
+
+    .rule-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .rule-card.strict {
+      border-color: var(--accent);
+      background: rgba(215, 25, 33, 0.09);
+    }
+
+    .rule-title {
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .rule-text {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 22px 0 12px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.44);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .project-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.52;
+      margin-top: 7px;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-link {
+      color: var(--text);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      transition: transform 0.12s ease, border-color 0.2s ease;
+    }
+
+    .project-link:hover {
+      border-color: var(--text);
+    }
+
+    .tag-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+    }
+
+    .tag-accent {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Блок заказа */
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input-control,
+    .select-control,
+    .textarea-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .input-control:focus,
+    .select-control:focus,
+    .textarea-control:focus {
+      border-color: var(--accent);
+    }
+
+    .textarea-control {
+      min-height: 92px;
+      resize: vertical;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      line-height: 1.48;
+    }
+
+    .order-summary {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .summary-price {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .summary-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .tg-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 10px 16px;
+      border-radius: 12px;
+      z-index: 50;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.hidden {
+      display: none;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-right: 26px;
+      font-family: var(--font-mono);
+    }
+
+    .modal-header h2 {
+      font-size: 1rem;
+    }
+
+    .setting-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .setting-label strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+
+    .setting-label span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    footer {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding-top: 14px;
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    /* Версия для телефона */
+    body[data-layout="mobile"] .wrap {
+      max-width: 440px;
+      padding: 14px 12px 36px;
+    }
+
+    body[data-layout="mobile"] .topbar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    body[data-layout="mobile"] .top-actions {
+      width: 100%;
+    }
+
+    body[data-layout="mobile"] .top-actions .btn {
+      flex: 1;
+    }
+
+    body[data-layout="mobile"] .kpi-grid {
+      grid-template-columns: 1fr;
+    }
+
+    /* Растянутый и широкий ПК-режим */
+    @media (min-width: 860px) {
+      body[data-layout="desktop"] .wrap,
+      body[data-layout="auto"] .wrap {
+        max-width: 1440px;
+        width: 96%;
+        padding: 32px 36px 68px;
+      }
+
+      body[data-layout="desktop"] .top-grid,
+      body[data-layout="auto"] .top-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 1.3fr;
+        gap: 20px;
+        align-items: stretch;
+        margin-bottom: 20px;
+      }
+
+      body[data-layout="desktop"] .top-grid .nothing-widget,
+      body[data-layout="auto"] .top-grid .nothing-widget,
+      body[data-layout="desktop"] .promo-banner,
+      body[data-layout="auto"] .promo-banner {
+        margin-bottom: 0;
+      }
+
+      body[data-layout="desktop"] .promo-grid,
+      body[data-layout="auto"] .promo-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      body[data-layout="desktop"] .projects-grid,
+      body[data-layout="auto"] .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      body[data-layout="desktop"] .order-grid,
+      body[data-layout="auto"] .order-grid {
+        grid-template-columns: 1.35fr 0.9fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+    }
+
+    @media (max-width: 620px) {
+      body[data-layout="auto"] .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      body[data-layout="auto"] .top-actions {
+        width: 100%;
+      }
+      body[data-layout="auto"] .top-actions .btn {
+        flex: 1;
+      }
+      body[data-layout="auto"] .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-theme="nothing" data-layout="auto">
+  <div class="wrap">
+    <header class="topbar nothing-widget">
+      <div>
+        <div class="brand-title">
+          <span class="status-dot"></span>
+          <span>n1ghtixx · персональные работы</span>
+        </div>
+        <div class="brand-sub" id="modeSubtitle">ч/б дизайн · широкий пк-режим</div>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-accent" href="https://t.me/n1ghtixx_develop" target="_blank" rel="noopener noreferrer">подписаться на тгк</a>
+        <a class="btn" href="#orderSection">заказать</a>
+        <button type="button" class="btn" id="copyHandleBtn">@n1ghtixx</button>
+        <button type="button" class="btn" id="openSettingsBtn">настройки</button>
+      </div>
+    </header>
+
+    <div class="top-grid">
+      <section class="nothing-widget">
+        <div class="hero-top">
+          <span>n1ghtixx dev</span>
+          <span>только личные проекты</span>
+        </div>
+        <div class="hero-title">персональные работы n1ghtixx</div>
+        <p class="hero-desc">
+          здесь собраны только мои личные работы для себя и открытые заказы. следи за новыми релизными постами в тгк и оформляй заказ напрямую через форму ниже.
+        </p>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <strong>2 места</strong>
+            <span>акция бесплатно</span>
+          </div>
+          <div class="kpi-box">
+            <strong>сбер</strong>
+            <span>перевод на карту</span>
+          </div>
+          <div class="kpi-box">
+            <strong>@n1ghtixx_develop</strong>
+            <span>основной тгк</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="nothing-widget promo-banner">
+        <div class="hero-top" style="padding-right: 0;">
+          <span>акция, оплата и условия</span>
+          <span class="tag-pill tag-accent">важно</span>
+        </div>
+        <div class="promo-grid">
+          <div class="rule-card">
+            <div class="rule-title">акция · 2 бесплатных места</div>
+            <div class="rule-text">
+              сейчас действует акция: свободно <strong>2 бесплатных места</strong> за честный отзыв. дальше — стандартные заказы.
+            </div>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-title">оплата · перевод сбер</div>
+            <div class="rule-text">
+              оплата заказов принимается переводом на <strong>сбер</strong>. реквизиты скину в личке <strong>@n1ghtixx</strong>.
+            </div>
+          </div>
+
+          <div class="rule-card strict">
+            <div class="rule-title">бартер не принимается</div>
+            <div class="rule-text">
+              <strong>газявой, хрумками и прочим</strong> оплата НЕ ПРИНИМАЕТСЯ. только перевод сбер или бесплатный слот по акции.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="section-head">
+      <span>мои персональные работы</span>
+      <span>личные проекты для себя</span>
+    </div>
+
+    <div class="projects-grid">
+      <article class="project-card">
+        <div>
+          <div class="project-top">
+            <div class="project-name">n1ghtixx days</div>
+            <span class="tag-pill tag-accent">таймеры и даты</span>
+          </div>
+          <p class="project-desc">
+            мой персональный сайт-счётчик с праздниками, сезонами, своими датами и выделением 11 ноября.
+          </p>
+        </div>
+        <div class="project-footer">
+          <span>HTML / JS · для себя</span>
+          <a class="project-link" href="https://n1ghtixx.github.io/days/" target="_blank" rel="noopener noreferrer">открыть проект →</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div>
+          <div class="project-top">
+            <div class="project-name">проект для парочек</div>
+            <span class="tag-pill">личный проект</span>
+          </div>
+          <p class="project-desc">
+            персональный интерактивный проект для двоих с модулями, карточками и оформлением под себя.
+          </p>
+        </div>
+        <div class="project-footer">
+          <span>HTML / CSS / JS · для себя</span>
+          <a class="project-link" href="https://n1ghtixx.github.io/sofochrks/" target="_blank" rel="noopener noreferrer">открыть проект →</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div>
+          <div class="project-top">
+            <div class="project-name">n1ghtixx ball</div>
+            <span class="tag-pill">игра + акк</span>
+          </div>
+          <p class="project-desc">
+            мой личный веб-проект по мотивам Idle Ball Escape с пользовательскими аккаунтами и настройками.
+          </p>
+        </div>
+        <div class="project-footer">
+          <span>Web / Firebase · для себя</span>
+          <a class="project-link" href="https://n1ghtixx.github.io/ball/" target="_blank" rel="noopener noreferrer">открыть проект →</a>
+        </div>
+      </article>
+    </div>
+
+    <section class="nothing-widget" id="orderSection" style="margin-bottom: 18px;">
+      <div class="hero-top" style="padding-right: 0;">
+        <span>оформить заказ</span>
+        <span>акция · 2 места / перевод сбер</span>
+      </div>
+      <div class="project-name">заказ проекта у n1ghtixx</div>
+      <p class="hero-desc" style="margin-bottom: 8px;">
+        выбери формат заказа, укажи задачу и отправь заявку в личку <strong>@n1ghtixx</strong>. напоминаю: газявой, хрумками и прочим оплата НЕ ПРИНИМАЕТСЯ.
+      </p>
+
+      <div class="order-grid">
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label class="field-label" for="orderFormat">формат заказа</label>
+              <select class="select-control" id="orderFormat">
+                <option value="promo">акция: бесплатно (за отзыв · осталось 2 места)</option>
+                <option value="landing">веб-страница / визитка · от 300 ₽ (сбер)</option>
+                <option value="game">мини-игра / виджет · от 500 ₽ (сбер)</option>
+                <option value="custom">индивидуальная сборка · по договорённости (сбер)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="orderContact">твой ник или контакт</label>
+              <input type="text" class="input-control" id="orderContact" placeholder="@username" maxlength="40" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="orderDesc">что нужно сделать</label>
+            <textarea class="textarea-control" id="orderDesc" placeholder="опиши идею, стиль, нужные кнопки или функции..."></textarea>
+          </div>
+        </div>
+
+        <div class="order-summary">
+          <div>
+            <div class="field-label">итого к оплате</div>
+            <div class="summary-price" id="summaryPrice">0 ₽ · по акции</div>
+            <p class="summary-note" id="summaryNote" style="margin-top: 6px;">
+              бесплатное место по акции (осталось 2 места) за честный отзыв после готовности.
+            </p>
+          </div>
+
+          <div class="top-actions" style="margin-top: 6px;">
+            <button type="button" class="btn btn-accent" style="flex: 1;" id="sendOrderBtn">отправить в @n1ghtixx</button>
+            <button type="button" class="btn" id="copyOrderBtn">копировать заявку</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="nothing-widget tg-box" style="margin-bottom: 14px;">
+      <div>
+        <div class="hero-top" style="padding-right: 0; margin-bottom: 4px;">
+          <span>telegram-канал</span>
+          <span>обновления и акции</span>
+        </div>
+        <div class="project-name">подпишись на тгк n1ghtixx dev</div>
+        <p class="hero-desc" style="margin-bottom: 0;">
+          там выходят новые сборки, посты про акции на бесплатные места и новости по заказам (@n1ghtixx_develop).
+        </p>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-accent" href="https://t.me/n1ghtixx_develop" target="_blank" rel="noopener noreferrer">подписаться на тгк</a>
+        <a class="btn" href="https://t.me/n1ghtixx" target="_blank" rel="noopener noreferrer">написать @n1ghtixx</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>n1ghtixx dev · <a href="https://t.me/n1ghtixx_develop" target="_blank" rel="noopener noreferrer">@n1ghtixx_develop</a></div>
+    </footer>
+  </div>
+
+  <div class="toast hidden" id="toastBox">ник @n1ghtixx скопирован</div>
+
+  <!-- Окно настроек -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal-panel nothing-widget" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <h2 id="settingsTitle">настройки · сайт</h2>
+        <button type="button" class="btn" id="closeSettingsBtn">закрыть</button>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-label">
+          <strong>версия устройства</strong>
+          <span id="layoutDesc">авто · растянутый пк и компактный телефон</span>
+        </div>
+        <button type="button" class="btn btn-accent" id="cycleLayoutBtn">авто</button>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-label">
+          <strong>оформление</strong>
+          <span id="themeDesc">сейчас включён ч/б дизайн</span>
+        </div>
+        <button type="button" class="btn btn-accent" id="toggleThemeBtn">ч/б</button>
+      </div>
+
+      <button type="button" class="btn btn-accent" style="width: 100%; padding: 11px; margin-top: 4px;" id="saveSettingsBtn">готово</button>
+    </div>
+  </div>
+
+    <script>
+    const STORAGE_KEY = "n1ghtixx_personal_site_settings_v2";
+
+    const DEFAULT_SETTINGS = {
+      theme: "nothing",
+      layoutMode: "auto"
+    };
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return Object.assign({}, DEFAULT_SETTINGS);
+        return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(raw));
+      } catch (err) {
+        return Object.assign({}, DEFAULT_SETTINGS);
+      }
+    }
+
+    let settings = loadSettings();
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+      } catch (err) {}
+    }
+
+    function getLayoutLabel(mode) {
+      if (mode === "desktop") return "пк";
+      if (mode === "mobile") return "телефон";
+      return "авто";
+    }
+
+    function getLayoutDesc(mode) {
+      if (mode === "desktop") return "растянутая версия для компьютера";
+      if (mode === "mobile") return "компактная версия для телефона";
+      return "авто · растянутый пк и адаптив под телефон";
+    }
+
+    function applySettings() {
+      const isClassic = settings.theme === "classic";
+      const layoutMode = ["auto", "desktop", "mobile"].indexOf(settings.layoutMode) !== -1
+        ? settings.layoutMode
+        : "auto";
+      settings.layoutMode = layoutMode;
+
+      document.body.setAttribute("data-theme", isClassic ? "classic" : "nothing");
+      document.body.setAttribute("data-layout", layoutMode);
+
+      const cycleBtn = document.getElementById("cycleLayoutBtn");
+      const layoutDesc = document.getElementById("layoutDesc");
+      const modeSubtitle = document.getElementById("modeSubtitle");
+      const toggleThemeBtn = document.getElementById("toggleThemeBtn");
+      const themeDesc = document.getElementById("themeDesc");
+
+      if (cycleBtn) cycleBtn.textContent = getLayoutLabel(layoutMode);
+      if (layoutDesc) layoutDesc.textContent = getLayoutDesc(layoutMode);
+      if (modeSubtitle) {
+        modeSubtitle.textContent = isClassic
+          ? "обычный стиль · " + getLayoutLabel(layoutMode)
+          : "ч/б дизайн · " + getLayoutLabel(layoutMode);
+      }
+      if (toggleThemeBtn) toggleThemeBtn.textContent = isClassic ? "обычный" : "ч/б";
+      if (themeDesc) {
+        themeDesc.textContent = isClassic
+          ? "сейчас включён обычный стиль"
+          : "сейчас включён ч/б дизайн";
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const toastBox = document.getElementById("toastBox");
+      if (!toastBox) return;
+      toastBox.textContent = text;
+      toastBox.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastBox.classList.add("hidden");
+      }, 2200);
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).catch(function () {
+          fallbackCopy(text);
+        });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (err) {}
+    }
+
+    function initApp() {
+      applySettings();
+
+      const copyHandleBtn = document.getElementById("copyHandleBtn");
+      const openSettingsBtn = document.getElementById("openSettingsBtn");
+      const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+      const saveSettingsBtn = document.getElementById("saveSettingsBtn");
+      const cycleLayoutBtn = document.getElementById("cycleLayoutBtn");
+      const toggleThemeBtn = document.getElementById("toggleThemeBtn");
+      const settingsModal = document.getElementById("settingsModal");
+
+      if (copyHandleBtn) {
+        copyHandleBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          copyTextToClipboard("@n1ghtixx");
+          showToast("скопировано: @n1ghtixx");
+        });
+      }
+
+      if (openSettingsBtn && settingsModal) {
+        openSettingsBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          applySettings();
+          settingsModal.classList.remove("hidden");
+        });
+      }
+
+      if (closeSettingsBtn && settingsModal) {
+        closeSettingsBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          settingsModal.classList.add("hidden");
+        });
+      }
+
+      if (saveSettingsBtn && settingsModal) {
+        saveSettingsBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          saveSettings();
+          settingsModal.classList.add("hidden");
+        });
+      }
+
+      if (settingsModal) {
+        settingsModal.addEventListener("click", function (e) {
+          if (e.target === settingsModal) {
+            settingsModal.classList.add("hidden");
+          }
+        });
+      }
+
+      if (cycleLayoutBtn) {
+        cycleLayoutBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          const order = ["auto", "desktop", "mobile"];
+          const idx = order.indexOf(settings.layoutMode);
+          settings.layoutMode = order[(idx + 1) % order.length];
+          saveSettings();
+          applySettings();
+        });
+      }
+
+      if (toggleThemeBtn) {
+        toggleThemeBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          settings.theme = settings.theme === "nothing" ? "classic" : "nothing";
+          saveSettings();
+          applySettings();
+        });
+      }
+
+      const orderFormatEl = document.getElementById("orderFormat");
+      const orderContactEl = document.getElementById("orderContact");
+      const orderDescEl = document.getElementById("orderDesc");
+      const summaryPriceEl = document.getElementById("summaryPrice");
+      const summaryNoteEl = document.getElementById("summaryNote");
+      const copyOrderBtn = document.getElementById("copyOrderBtn");
+      const sendOrderBtn = document.getElementById("sendOrderBtn");
+
+      const FORMAT_INFO = {
+        promo: {
+          price: "0 ₽ · акция (2 места)",
+          note: "бесплатно за честный отзыв (осталось 2 места). газявой/хрумками и прочим оплата не принимается."
+        },
+        landing: {
+          price: "от 300 ₽ · перевод сбер",
+          note: "оплата переводом на сбер после согласования. газявой/хрумками и прочим оплата не принимается."
+        },
+        game: {
+          price: "от 500 ₽ · перевод сбер",
+          note: "оплата переводом на сбер. газявой/хрумками и прочим оплата не принимается."
+        },
+        custom: {
+          price: "договорная · перевод сбер",
+          note: "стоимость обсуждается в лс @n1ghtixx, оплата переводом на сбер. бартер не принимается."
+        }
+      };
+
+      function updateOrderSummary() {
+        if (!orderFormatEl || !summaryPriceEl || !summaryNoteEl) return;
+        const info = FORMAT_INFO[orderFormatEl.value] || FORMAT_INFO.promo;
+        summaryPriceEl.textContent = info.price;
+        summaryNoteEl.textContent = info.note;
+      }
+
+      function buildOrderText() {
+        const formatText = orderFormatEl && orderFormatEl.options[orderFormatEl.selectedIndex]
+          ? orderFormatEl.options[orderFormatEl.selectedIndex].text
+          : "акция";
+        const contact = (orderContactEl && orderContactEl.value.trim()) || "не указан";
+        const desc = (orderDescEl && orderDescEl.value.trim()) || "описание добавлю в чате";
+        return [
+          "Заявка на заказ · n1ghtixx",
+          "Формат: " + formatText,
+          "Контакт: " + contact,
+          "Задача: " + desc,
+          "Оплата: Сбер / акция за отзыв (газява/хрумки — нет)"
+        ].join("\n");
+      }
+
+      if (orderFormatEl) {
+        orderFormatEl.addEventListener("change", updateOrderSummary);
+        updateOrderSummary();
+      }
+
+      if (copyOrderBtn) {
+        copyOrderBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          copyTextToClipboard(buildOrderText());
+          showToast("текст заявки скопирован");
+        });
+      }
+
+      if (sendOrderBtn) {
+        sendOrderBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          const text = encodeURIComponent(buildOrderText());
+          window.open("https://t.me/n1ghtixx?text=" + text, "_blank", "noopener,noreferrer");
+        });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>t>
+</body>
+</html>
