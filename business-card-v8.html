@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>n1ghtixx dev — сайты, приложения и скрипты</title>
+  <title>n1ghtixx · веб-разработка и сайты</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #070b14;
-      --card: rgba(13, 21, 40, 0.82);
-      --card-2: rgba(9, 15, 29, 0.9);
+      --surface: rgba(13, 21, 40, 0.86);
+      --surface-2: rgba(9, 15, 29, 0.94);
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: rgba(56, 189, 248, 0.18);
+      --border: rgba(56, 189, 248, 0.2);
       --sapphire: #2563eb;
       --sky: #38bdf8;
       --emerald: #10b981;
@@ -31,682 +31,304 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
+      min-height: 100vh;
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
-      line-height: 1.6;
-      min-height: 100vh;
+      line-height: 1.55;
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.18), transparent 45%),
-        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.12), transparent 45%),
-        radial-gradient(circle at 50% 95%, rgba(234, 179, 8, 0.08), transparent 50%);
+        radial-gradient(circle at 16% 10%, rgba(37, 99, 235, 0.22), transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(16, 185, 129, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(234, 179, 8, 0.11), transparent 50%);
     }
 
     .wrap {
-      max-width: 1040px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 0 20px 72px;
+      padding: 24px 20px 64px;
     }
 
-    /* Header */
     header {
-      padding: 20px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       font-family: var(--font-mono);
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 600;
-      letter-spacing: -0.01em;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
+    .dot {
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--emerald);
       box-shadow: 0 0 12px var(--emerald);
     }
 
-    .nav-links {
+    .header-links {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-    }
-
-    .nav-btn {
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      padding: 8px 14px;
-      border-radius: 999px;
+    }
+
+    .header-links a {
+      color: var(--sky);
       text-decoration: none;
-      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.24);
       background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      transition: all 0.2s;
-      cursor: pointer;
+      transition: border-color 0.2s;
     }
 
-    .nav-btn:hover {
+    .header-links a:hover {
       border-color: var(--sky);
-      transform: translateY(-1px);
     }
 
-    .nav-btn.primary {
-      background: linear-gradient(135deg, var(--sapphire), var(--emerald));
-      border-color: transparent;
-      color: #fff;
-      font-weight: 500;
-    }
-
-    /* Hero */
     .hero {
-      padding: 52px 0 36px;
+      padding: 36px 0 24px;
     }
 
-    .status-pill {
+    .tag {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--gold);
-      background: rgba(234, 179, 8, 0.1);
-      border: 1px solid rgba(234, 179, 8, 0.28);
+      font-size: 0.76rem;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.28);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.4rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      max-width: 780px;
       margin-bottom: 16px;
     }
 
-    .hero h1 span {
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
       background: linear-gradient(120deg, var(--sky), var(--emerald), var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p {
+    .sub {
       color: var(--muted);
-      font-size: 1.04rem;
+      font-size: 0.98rem;
       max-width: 660px;
-      margin-bottom: 26px;
+      margin-bottom: 18px;
     }
 
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn-main {
+    .notice-no-apps {
+      background: rgba(234, 179, 8, 0.08);
+      border: 1px solid rgba(234, 179, 8, 0.28);
+      border-radius: 16px;
+      padding: 13px 16px;
       font-family: var(--font-mono);
-      font-size: 0.84rem;
-      padding: 12px 20px;
-      border-radius: 12px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--sapphire), var(--emerald));
-      color: #fff;
-      font-weight: 500;
-      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.28);
-      transition: transform 0.15s, box-shadow 0.2s;
+      font-size: 0.8rem;
+      color: #fde047;
+      margin-bottom: 24px;
     }
 
-    .btn-main:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(16, 185, 129, 0.25);
-    }
-
-    .btn-sec {
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      padding: 12px 18px;
-      border-radius: 12px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(15, 23, 42, 0.8);
-      color: var(--text);
-      border: 1px solid var(--border);
-      transition: border-color 0.2s;
-    }
-
-    .btn-sec:hover {
-      border-color: var(--gold);
-    }
-
-    /* Section Headers */
-    .sec-title {
-      margin: 44px 0 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .sec-title h2 {
-      font-size: 1.55rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-    }
-
-    .sec-title h2 span {
-      color: var(--sky);
-      font-family: var(--font-mono);
-      font-size: 1.15rem;
-      margin-right: 6px;
-    }
-
-    .sec-sub {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    /* Services Grid */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
+      margin-bottom: 20px;
     }
 
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
+      border-radius: 22px;
+      padding: 22px;
       backdrop-filter: blur(12px);
-      transition: transform 0.2s, border-color 0.2s;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.42);
-    }
-
-    .badge {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .badge.web {
-      color: var(--sky);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-    }
-
-    .badge.app {
-      color: var(--emerald);
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-    }
-
-    .card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 8px;
+    .card h2 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .card p {
       color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 14px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
     }
 
-    .feat-list {
+    .card ul {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      font-size: 0.88rem;
-      color: #cbd5e1;
-    }
-
-    .feat-list li::before {
-      content: "→ ";
-      color: var(--gold);
-      font-family: var(--font-mono);
-    }
-
-    /* Complexity Tiers */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .tier-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .tier-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       gap: 8px;
-    }
-
-    .tier-lvl {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--gold);
-    }
-
-    .tier-price {
-      font-family: var(--font-mono);
-      font-size: 1.15rem;
-      font-weight: 600;
+      font-size: 0.88rem;
       color: var(--text);
     }
 
-    .tier-card h3 {
-      font-size: 1.12rem;
-      margin-bottom: 6px;
+    .card ul li::before {
+      content: "· ";
+      color: var(--sky);
+      font-weight: 700;
     }
 
-    .tier-card p {
-      font-size: 0.87rem;
-      color: var(--muted);
+    .contest-card {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(16, 185, 129, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 22px;
     }
 
-    /* Honest Decline / Feasibility Notice */
-    .notice-box {
-      margin-top: 16px;
-      background: linear-gradient(135deg, rgba(234, 179, 8, 0.1), rgba(244, 63, 94, 0.08));
-      border: 1px solid rgba(234, 179, 8, 0.34);
-      border-radius: 18px;
-      padding: 20px 22px;
+    .contest-head {
       display: flex;
-      gap: 14px;
-      align-items: flex-start;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
     }
 
-    .notice-icon {
-      font-size: 1.35rem;
-      line-height: 1.2;
-      flex-shrink: 0;
-    }
-
-    .notice-box h4 {
-      font-size: 1rem;
-      margin-bottom: 4px;
+    .contest-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
       color: var(--gold);
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
     }
 
-    .notice-box p {
-      font-size: 0.9rem;
-      color: #e2e8f0;
+    .contest-card h2 {
+      font-size: 1.18rem;
+      font-weight: 700;
     }
 
-    .brief-builder {
-      background: linear-gradient(160deg, rgba(15, 24, 46, 0.92), rgba(7, 11, 20, 0.96));
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    .contest-card p {
+      color: var(--text);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
     }
 
-    .brief-header-tag {
+    .channel-link {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--emerald);
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      padding: 5px 11px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    .brief-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
-    }
-
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 62px;
-    }
-
-    @media (max-width: 640px) {
-      .form-grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .brief-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .brief-top-bar .brief-header-tag {
-      margin-bottom: 0;
-    }
-
-    .brief-chip-soft {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--sky);
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .app-alert-banner {
-      display: none;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      margin-bottom: 14px;
       font-size: 0.84rem;
-      line-height: 1.45;
-      color: #fef08a;
-      background: linear-gradient(135deg, rgba(234, 179, 8, 0.14), rgba(244, 63, 94, 0.12));
-      border: 1px solid rgba(234, 179, 8, 0.36);
-    }
-
-    .app-alert-banner.visible {
-      display: flex;
-    }
-
-    .dev-drawer {
-      display: none;
-      margin-top: 20px;
-      background: rgba(6, 10, 18, 0.94);
-      border: 1px dashed rgba(148, 163, 184, 0.25);
-      border-radius: 16px;
-      padding: 16px 18px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .dev-drawer.open {
-      display: block;
-    }
-
-    .dev-drawer-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      color: var(--sky);
-    }
-
-    .dev-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .dev-mini-btn {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .dev-mini-btn:hover {
-      border-color: var(--emerald);
-    }
-
-    .dev-preview {
-      margin-top: 10px;
-      background: #04070d;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: #cbd5e1;
-      white-space: pre-wrap;
-      font-size: 0.75rem;
-      max-height: 180px;
-      overflow-y: auto;
-    }
-
-    .dev-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .dev-panel {
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 16px;
       border-radius: 12px;
-      padding: 12px;
+      background: linear-gradient(135deg, var(--sapphire), var(--emerald));
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
     }
 
-    .dev-panel-title {
-      color: var(--gold);
-      font-size: 0.75rem;
-      margin-bottom: 8px;
-    }
-
-    .dev-price-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .dev-price-row input {
-      width: 96px;
-      background: #04070d;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 7px;
-      padding: 4px 8px;
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-    }
-
-    .dev-orders-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 130px;
-      overflow-y: auto;
-    }
-
-    .dev-order-item {
-      background: #04070d;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      padding: 7px 9px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.72rem;
-    }
-
-    @media (max-width: 720px) {
-      .dev-grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Calculator & Order */
-    .calc-box {
-      background: var(--card-2);
+    .calc-card {
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 26px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 22px;
+      padding: 22px;
     }
 
-    .form-group {
+    .calc-card h2 {
+      font-size: 1.1rem;
       margin-bottom: 14px;
     }
 
-    .form-group label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    select, input[type="text"], textarea {
-      width: 100%;
-      background: #060a12;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 11px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    select:focus, input[type="text"]:focus, textarea:focus {
-      border-color: var(--sky);
-    }
-
-    .checks {
+    .options-row {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       gap: 8px;
-      margin-top: 8px;
+      margin-bottom: 16px;
     }
 
-    .check-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .check-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .check-cost {
+    .opt-btn {
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      color: var(--emerald);
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
     }
 
-    .summary-panel {
-      background: rgba(13, 21, 40, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      padding: 20px;
+    .opt-btn.active {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .calc-bottom {
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .price-big {
+    .price-label {
       font-family: var(--font-mono);
-      font-size: 2rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .price-val {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
       font-weight: 700;
       color: var(--gold);
     }
 
-    .meta-line {
+    .order-btn {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .warn-small {
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      background: rgba(244, 63, 94, 0.09);
-      border: 1px solid rgba(244, 63, 94, 0.25);
-      border-radius: 11px;
-      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--sapphire), var(--emerald));
     }
 
     footer {
-      margin-top: 52px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       font-family: var(--font-mono);
       font-size: 0.78rem;
       color: var(--muted);
@@ -717,8 +339,8 @@
       text-decoration: none;
     }
 
-    @media (max-width: 860px) {
-      .grid-2, .grid-3, .calc-box {
+    @media (max-width: 720px) {
+      .grid-2 {
         grid-template-columns: 1fr;
       }
     }
@@ -728,494 +350,109 @@
   <div class="wrap">
     <header>
       <div class="brand">
-        <span class="brand-dot"></span>
-        <span>n1ghtixx dev</span>
+        <span class="dot"></span>
+        <span>n1ghtixx · сайты и веб</span>
       </div>
-      <nav class="nav-links">
-        <a href="#services" class="nav-btn">услуги</a>
-        <a href="#complexity" class="nav-btn">сложность и отказ</a>
-        <a href="#order" class="nav-btn primary">заказать в телеграм</a>
-      </nav>
+      <div class="header-links">
+        <a href="https://t.me/n1ghtixx_develop" target="_blank" rel="noopener noreferrer">канал @n1ghtixx_develop</a>
+        <a href="https://t.me/n1ghtixx" target="_blank" rel="noopener noreferrer">личка @n1ghtixx</a>
+      </div>
     </header>
 
     <main>
       <section class="hero">
-        <div class="status-pill">⚡ открыт к задачам • честная оценка перед стартом</div>
-        <h1>делаю <span>сайты под задачи</span> и <span>приложения</span> с понятной сложностью</h1>
-        <p>
-          собираю обычные сайты для конкретных задач, мини-инструментов, лендингов и личных проектов,
-          а также приложения (Android / Kotlin, скрипты и утилиты). заранее оцениваю сложность —
-          если задача не в моих силах или не укладывается в надёжный результат, честно отказываюсь до старта.
+        <div class="tag">веб-разработка · открыт к заказам</div>
+        <h1>делаю <span>сайты</span> под задачу</h1>
+        <p class="sub">
+          визитки, лендинги, страницы событий, интерактивные карточки и лёгкие браузерные мини-игры. аккуратный вид на телефоне и пк.
         </p>
-        <div class="hero-actions">
-          <a href="#order" class="btn-main">рассчитать и написать @n1ghtixx</a>
-          <a href="#complexity" class="btn-sec">уровни сложности и правила</a>
-        </div>
-      </section>
 
-      <section id="services">
-        <div class="sec-title">
-          <h2><span>//</span> что делаю</h2>
-          <div class="sec-sub">сайты под задачи + приложения</div>
+        <div class="notice-no-apps">
+          важно: приложения больше не делаю — только сайты и веб-проекты.
         </div>
+
         <div class="grid-2">
-          <article class="card">
-            <span class="badge web">сайты для задач</span>
-            <h3>обычные сайты и веб-инструменты</h3>
-            <p>
-              аккуратные одностраничники, сайты-визитки, калькуляторы, расписания, трекеры,
-              страницы событий и браузерные мини-игры/интерактивные страницы под конкретную задачу.
-            </p>
-            <ul class="feat-list">
-              <li>сайты под учебные, личные и рабочие задачи</li>
-              <li>адаптивная вёрстка под телефон и пк</li>
-              <li>формы, калькуляторы, счётчики, интерактив</li>
-              <li>подготовка к публикации (GitHub Pages / хостинг)</li>
+          <div class="card">
+            <h2>что делаю</h2>
+            <p>фокус на понятном и быстром вебе без лишней перегрузки.</p>
+            <ul>
+              <li>сайты-визитки и карточки услуг</li>
+              <li>лендинги и промо-страницы</li>
+              <li>интерактивные страницы и мини-игры</li>
+              <li>адаптив под мобильные экраны</li>
             </ul>
-          </article>
+          </div>
 
-          <article class="card">
-            <span class="badge app">приложения и скрипты</span>
-            <h3>мобильные приложения и утилиты</h3>
-            <p>
-              приложения (Android / Kotlin, утилиты) и скрипты. разработка приложения
-              занимает больше времени, и я могу отказаться, если задача будет сложной.
-            </p>
-            <ul class="feat-list">
-              <li>Android-приложения на Kotlin и утилиты</li>
-              <li>локальное хранение данных, расписания, списки</li>
-              <li>скрипты для рутинных задач и автоматизации</li>
-              <li>понятная сборка и передача исходников</li>
+          <div class="card">
+            <h2>чего не делаю</h2>
+            <p>чтобы держать качество и сроки без затяжек.</p>
+            <ul>
+              <li>мобильные приложения больше не делаю</li>
+              <li>сложные многопользовательские системы с нуля</li>
+              <li>тяжёлые корпоративные платформы</li>
             </ul>
-          </article>
+          </div>
         </div>
-      </section>
 
-      <section id="complexity">
-        <div class="sec-title">
-          <h2><span>//</span> сложность работы</h2>
-          <div class="sec-sub">оценка до начала работы</div>
-        </div>
-        <div class="grid-3">
-          <div class="tier-card">
+        <section class="contest-card">
+          <div class="contest-head">
+            <h2>конкурс и анонсы в канале</h2>
+            <span class="contest-badge">активно в тг</span>
+          </div>
+          <p>
+            вся актуальная информация о конкурсе, условиях участия и новых проектах публикуется в моём телеграм-канале — заглядывай, чтобы не пропустить подробности.
+          </p>
+          <a class="channel-link" href="https://t.me/n1ghtixx_develop" target="_blank" rel="noopener noreferrer">
+            перейти в конкурс · https://t.me/n1ghtixx_develop
+          </a>
+        </section>
+
+        <section class="calc-card">
+          <h2>прикинуть стоимость сайта</h2>
+          <div class="options-row" id="typeOptions">
+            <button type="button" class="opt-btn active" data-price="500" data-name="сайт-визитка">сайт-визитка · 500 ₽</button>
+            <button type="button" class="opt-btn" data-price="800" data-name="лендинг">лендинг · 800 ₽</button>
+            <button type="button" class="opt-btn" data-price="700" data-name="интерактив / мини-игра">интерактив / мини-игра · 700 ₽</button>
+          </div>
+          <div class="calc-bottom">
             <div>
-              <div class="tier-top">
-                <span class="tier-lvl">сложность · базовая</span>
-                <span class="tier-price">от 300 ₽</span>
-              </div>
-              <h3 style="margin-top: 12px;">лёгкая задача</h3>
-              <p>
-                простой сайт-визитка, страница под задачу, базовый калькулятор, правки интерфейса
-                или небольшой скрипт. быстро и предсказуемо.
-              </p>
+              <div class="price-label" id="selectedLabel">выбрано: сайт-визитка</div>
+              <div class="price-val" id="totalPrice">500 ₽</div>
             </div>
-            <div class="meta-line">срок: 1–2 дня</div>
+            <a class="order-btn" id="orderLink" href="https://t.me/n1ghtixx" target="_blank" rel="noopener noreferrer">написать @n1ghtixx</a>
           </div>
-
-          <div class="tier-card">
-            <div>
-              <div class="tier-top">
-                <span class="tier-lvl">сложность · средняя</span>
-                <span class="tier-price">от 800 ₽</span>
-              </div>
-              <h3 style="margin-top: 12px;">сайт с логикой или приложение</h3>
-              <p>
-                многоблочный сайт с интерактивом, сохранением состояния, браузерная мини-игра
-                или Android-приложение с несколькими экранами и логикой.
-              </p>
-            </div>
-            <div class="meta-line">срок: 2–5 дней</div>
-          </div>
-
-          <div class="tier-card">
-            <div>
-              <div class="tier-top">
-                <span class="tier-lvl">сложность · повышенная</span>
-                <span class="tier-price">от 1 500 ₽</span>
-              </div>
-              <h3 style="margin-top: 12px;">сложная сборка / интеграции</h3>
-              <p>
-                расширенный функционал, внешние API/базы, сложная логика или нестандартные
-                требования. беру только после проверки выполнимости.
-              </p>
-            </div>
-            <div class="meta-line">срок: по согласованию</div>
-          </div>
-        </div>
-
-        <div class="notice-box">
-          <div class="notice-icon">⚠️</div>
-          <div>
-            <h4>честное правило: могу отказаться от работы, если не смогу выполнить</h4>
-            <p>
-              я не берусь «абы как» за задачи, в которых не уверен или которые требуют технологий/ресурсов
-              вне моих возможностей. если на этапе разбора тз я вижу, что не смогу выполнить работу
-              качественно или в срок — <strong>я прямо отказываюсь от заказа</strong>, чтобы не тратить ни ваше, ни своё время.
-            </p>
-          </div>
-        </div>
-        <div class="notice-box" style="margin-top: 12px; border-color: rgba(56, 189, 248, 0.34); background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(16, 185, 129, 0.08));">
-          <div class="notice-icon">💳</div>
-          <div>
-            <h4 style="color: var(--sky);">оплата только по карте переводом на сбер</h4>
-            <p>
-              принимаю оплату только по карте переводом на сбер. оплата хрумкой, газявой и прочим не принимается.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="order">
-        <div class="sec-title">
-          <h2><span>//</span> прикинуть задачу и отправить в телеграм</h2>
-          <div class="sec-sub">@n1ghtixx</div>
-        </div>
-
-        <div class="calc-box">
-          <div class="brief-builder">
-            <div class="brief-top-bar">
-              <div class="brief-header-tag">
-                <span class="brief-dot"></span>
-                <span>форма заказа · ключевые детали</span>
-              </div>
-              <span class="brief-chip-soft" id="formatTimeHint">обычно 1–3 дня</span>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label for="workType">формат задачи</label>
-                <select id="workType">
-                  <option value="site" data-base="350" data-time="1–3 дня" data-risk="могу отказаться, если задача будет сложной">сайт под задачу / лендинг</option>
-                  <option value="app" data-base="850" data-time="дольше обычного (3–7+ дней)" data-risk="могу отказаться, если задача будет сложной">приложение (больше времени на разработку)</option>
-                  <option value="script" data-base="300" data-time="1–2 дня" data-risk="могу отказаться, если задача будет сложной">скрипт / автоматизация</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="complexityLvl">сложность работы</label>
-                <select id="complexityLvl">
-                  <option value="low" data-mult="1">базовая</option>
-                  <option value="mid" data-mult="1.7">средняя</option>
-                  <option value="high" data-mult="2.6">повышенная</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="app-alert-banner" id="appAlertBanner">
-              <span>📱</span>
-              <span><strong>приложение:</strong> занимает заметно больше времени, чем обычный сайт. если задача окажется сложной — могу отказаться.</span>
-            </div>
-
-            <div class="form-group">
-              <label for="taskWhat">что нужно сделать и как должно работать</label>
-              <textarea id="taskWhat" rows="3" placeholder="опишите суть задачи, главные функции и желаемый результат..."></textarea>
-            </div>
-
-            <div class="form-group" style="margin-bottom: 0;">
-              <label for="taskDetails">стиль, сроки и важные нюансы</label>
-              <textarea id="taskDetails" rows="2" placeholder="пожелания по виду, сроки, платформа или чего делать не нужно..."></textarea>
-            </div>
-          </div>
-
-          <div class="summary-panel">
-            <div>
-              <div class="meta-line">примерная оценка</div>
-              <div class="price-big" id="calcPrice">350 ₽</div>
-              <div class="meta-line" id="calcComplexityNote" style="margin-top: 8px; color: var(--gold);">
-                сроки: 1–3 дня · сложность: базовая
-              </div>
-              <p style="font-size: 0.85rem; color: var(--muted); margin-top: 12px;">
-                точная стоимость и сроки обсуждаются после просмотра описания. для приложений закладывайте больше времени.
-              </p>
-              <p style="font-size: 0.82rem; color: var(--emerald); margin-top: 8px;">
-                оплата только по карте переводом на сбер. оплата хрумкой, газявой и прочим не принимается.
-              </p>
-            </div>
-
-            <div class="warn-small" id="declineBox">
-              если задача не в моих силах или не укладывается в надёжный результат — честно откажусь до начала работы.
-            </div>
-
-            <button type="button" class="btn-main" id="sendTgBtn" style="width: 100%; justify-content: center;">
-              отправить в телеграм (@n1ghtixx)
-            </button>
-          </div>
-        </div>
+        </section>
       </section>
     </main>
 
-    <div class="dev-drawer" id="devDrawer">
-      <div class="dev-drawer-top">
-        <span>// режим разраба · цены и заказы</span>
-        <button type="button" class="dev-mini-btn" id="closeDevBtn">скрыть</button>
-      </div>
-
-      <div class="dev-grid-2">
-        <div class="dev-panel">
-          <div class="dev-panel-title">изменение базовых цен (₽)</div>
-          <div class="dev-price-row">
-            <label>сайт</label>
-            <input type="number" id="devBaseSite" min="50" step="50" value="350" />
-          </div>
-          <div class="dev-price-row">
-            <label>приложение</label>
-            <input type="number" id="devBaseApp" min="50" step="50" value="850" />
-          </div>
-          <div class="dev-price-row">
-            <label>скрипт</label>
-            <input type="number" id="devBaseScript" min="50" step="50" value="300" />
-          </div>
-          <div class="dev-actions">
-            <button type="button" class="dev-mini-btn" id="applyDevPricesBtn">применить цены</button>
-            <button type="button" class="dev-mini-btn" id="resetDevPricesBtn">сбросить (350 / 850 / 300)</button>
-          </div>
-        </div>
-
-        <div class="dev-panel">
-          <div class="dev-panel-title">заказы (локальный список)</div>
-          <div class="dev-actions" style="margin-top: 0; margin-bottom: 8px;">
-            <button type="button" class="dev-mini-btn" id="saveCurrentOrderBtn">+ добавить текущий заказ</button>
-            <button type="button" class="dev-mini-btn" id="clearOrdersBtn">очистить список</button>
-          </div>
-          <div class="dev-orders-list" id="devOrdersList"></div>
-        </div>
-      </div>
-
-      <div style="margin-top: 12px;">быстрые пресеты и текст заявки:</div>
-      <div class="dev-actions">
-        <button type="button" class="dev-mini-btn" id="presetSiteBtn">тест: сайт (базовая)</button>
-        <button type="button" class="dev-mini-btn" id="presetAppBtn">тест: приложение (сложная)</button>
-        <button type="button" class="dev-mini-btn" id="copyPayloadBtn">скопировать текст в телеграм</button>
-        <button type="button" class="dev-mini-btn" id="clearFormBtn">очистить поля</button>
-      </div>
-      <div class="dev-preview" id="devPayloadPreview"></div>
-    </div>
-
     <footer>
-      <div>n1ghtixx dev • сайты под задачи и приложения</div>
-      <div>Telegram: <a href="https://t.me/n1ghtixx" target="_blank" rel="noopener noreferrer">@n1ghtixx</a></div>
+      <div>made with n1ghtixx</div>
+      <div>
+        <a href="https://t.me/n1ghtixx_develop" target="_blank" rel="noopener noreferrer">https://t.me/n1ghtixx_develop</a>
+        ·
+        <a href="https://t.me/n1ghtixx" target="_blank" rel="noopener noreferrer">@n1ghtixx</a>
+      </div>
     </footer>
   </div>
 
   <script>
-    const workTypeEl = document.getElementById('workType');
-    const complexityEl = document.getElementById('complexityLvl');
-    const calcPriceEl = document.getElementById('calcPrice');
-    const calcNoteEl = document.getElementById('calcComplexityNote');
-    const formatTimeHintEl = document.getElementById('formatTimeHint');
-    const appAlertBannerEl = document.getElementById('appAlertBanner');
-    const declineBoxEl = document.getElementById('declineBox');
-    const taskWhatEl = document.getElementById('taskWhat');
-    const taskDetailsEl = document.getElementById('taskDetails');
+    const buttons = document.querySelectorAll('#typeOptions .opt-btn');
+    const selectedLabel = document.getElementById('selectedLabel');
+    const totalPrice = document.getElementById('totalPrice');
+    const orderLink = document.getElementById('orderLink');
 
-    function recalc() {
-      const opt = workTypeEl.selectedOptions[0];
-      const base = Number(opt.dataset.base || 500);
-      const mult = Number(complexityEl.selectedOptions[0].dataset.mult || 1);
-      const timeHint = opt.dataset.time || '1–3 дня';
-      const riskHint = opt.dataset.risk || 'низкий риск отказа';
-      const isApp = workTypeEl.value === 'app';
-
-      const total = Math.round(base * mult);
-      calcPriceEl.textContent = total.toLocaleString('ru-RU') + ' ₽';
-      formatTimeHintEl.textContent = timeHint;
-      calcNoteEl.textContent = `сроки: ${timeHint} · ${riskHint}`;
-
-      if (appAlertBannerEl) {
-        appAlertBannerEl.classList.toggle('visible', isApp);
-      }
-
-      if (declineBoxEl) {
-        declineBoxEl.textContent = isApp
-          ? 'для приложений нужно больше времени. если задача будет сложной — могу отказаться до старта.'
-          : 'если задача окажется слишком сложной или невыполнимой в моих рамках — честно откажусь до начала работы.';
-      }
-
-      return total;
-    }
-
-    workTypeEl.addEventListener('change', recalc);
-    complexityEl.addEventListener('change', recalc);
-    recalc();
-
-    document.getElementById('sendTgBtn').addEventListener('click', () => {
-      const msg = buildOrderMessage();
-      const url = 'https://t.me/n1ghtixx?text=' + encodeURIComponent(msg);
-      window.open(url, '_blank', 'noopener,noreferrer');
-    });
-
-    // Скрытый вход в режим разраба: 5 быстрых кликов по зелёной точке у логотипа
-    // (никаких подсказок на странице, чтобы не бросалось в глаза)
-    const brandDotEl = document.querySelector('.brand-dot');
-    const devDrawerEl = document.getElementById('devDrawer');
-    const devPreviewEl = document.getElementById('devPayloadPreview');
-    let dotClicks = 0;
-    let dotTimer = null;
-
-    function buildOrderMessage() {
-      const total = recalc();
-      const opt = workTypeEl.selectedOptions[0];
-      const typeText = opt.textContent;
-      const compText = complexityEl.selectedOptions[0].textContent;
-      const timeHint = opt.dataset.time || '1–3 дня';
-      const riskHint = opt.dataset.risk || 'могу отказаться, если задача будет сложной';
-      const whatText = taskWhatEl.value.trim() || 'не указано';
-      const detailsText = taskDetailsEl.value.trim() || 'не указано';
-
-      return [
-        'привет! хочу обсудить задачу:',
-        `• формат: ${typeText}`,
-        `• сложность: ${compText}`,
-        `• сроки: ${timeHint} · ${riskHint}`,
-        `• что нужно сделать: ${whatText}`,
-        `• стиль, сроки и нюансы: ${detailsText}`,
-        `• оценка: ~${total.toLocaleString('ru-RU')} ₽`,
-        '• оплата: только по карте переводом на сбер. оплата хрумкой, газявой и прочим не принимается.',
-        '(понимаю, что при сложной задаче возможен отказ)'
-      ].join('\n');
-    }
-
-    function refreshDevPreview() {
-      if (devPreviewEl && devDrawerEl && devDrawerEl.classList.contains('open')) {
-        devPreviewEl.textContent = buildOrderMessage();
-      }
-    }
-
-    if (brandDotEl && devDrawerEl) {
-      brandDotEl.style.cursor = 'pointer';
-      brandDotEl.addEventListener('click', () => {
-        dotClicks += 1;
-        clearTimeout(dotTimer);
-        dotTimer = setTimeout(() => { dotClicks = 0; }, 1400);
-        if (dotClicks >= 5) {
-          dotClicks = 0;
-          devDrawerEl.classList.toggle('open');
-          refreshDevPreview();
-        }
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const name = btn.dataset.name;
+        const price = btn.dataset.price;
+        selectedLabel.textContent = `выбрано: ${name}`;
+        totalPrice.textContent = `${price} ₽`;
+        const msg = encodeURIComponent(`привет! хочу заказать: ${name} (${price} ₽)`);
+        orderLink.href = `https://t.me/n1ghtixx?text=${msg}`;
       });
-    }
-
-    const devBaseSiteEl = document.getElementById('devBaseSite');
-    const devBaseAppEl = document.getElementById('devBaseApp');
-    const devBaseScriptEl = document.getElementById('devBaseScript');
-    const devOrdersListEl = document.getElementById('devOrdersList');
-
-    let devOrders = [];
-    try {
-      devOrders = JSON.parse(localStorage.getItem('n1ghtixx_dev_orders') || '[]');
-    } catch (_) {
-      devOrders = [];
-    }
-
-    function renderDevOrders() {
-      if (!devOrdersListEl) return;
-      if (!devOrders.length) {
-        devOrdersListEl.innerHTML = '<div style="color: var(--muted);">пока нет сохранённых заказов</div>';
-        return;
-      }
-      devOrdersListEl.innerHTML = devOrders.map((o, idx) => `
-        <div class="dev-order-item">
-          <div>
-            <strong style="color: var(--text);">#${idx + 1} · ${o.typeLabel}</strong> (${o.price})<br>
-            <span>${o.what || 'без описания'}</span>
-          </div>
-          <button type="button" class="dev-mini-btn" onclick="window.__removeDevOrder(${idx})">×</button>
-        </div>
-      `).join('');
-    }
-
-    window.__removeDevOrder = function(idx) {
-      devOrders.splice(idx, 1);
-      try { localStorage.setItem('n1ghtixx_dev_orders', JSON.stringify(devOrders)); } catch (_) {}
-      renderDevOrders();
-    };
-
-    document.getElementById('applyDevPricesBtn')?.addEventListener('click', () => {
-      const sVal = Math.max(50, Number(devBaseSiteEl.value) || 350);
-      const aVal = Math.max(50, Number(devBaseAppEl.value) || 850);
-      const scVal = Math.max(50, Number(devBaseScriptEl.value) || 300);
-
-      const siteOpt = workTypeEl.querySelector('option[value="site"]');
-      const appOpt = workTypeEl.querySelector('option[value="app"]');
-      const scriptOpt = workTypeEl.querySelector('option[value="script"]');
-
-      if (siteOpt) siteOpt.dataset.base = String(sVal);
-      if (appOpt) appOpt.dataset.base = String(aVal);
-      if (scriptOpt) scriptOpt.dataset.base = String(scVal);
-
-      recalc();
-      refreshDevPreview();
     });
-
-    document.getElementById('resetDevPricesBtn')?.addEventListener('click', () => {
-      devBaseSiteEl.value = '350';
-      devBaseAppEl.value = '850';
-      devBaseScriptEl.value = '300';
-      document.getElementById('applyDevPricesBtn')?.click();
-    });
-
-    document.getElementById('saveCurrentOrderBtn')?.addEventListener('click', () => {
-      const total = recalc();
-      const opt = workTypeEl.selectedOptions[0];
-      devOrders.unshift({
-        typeLabel: opt.textContent,
-        price: total.toLocaleString('ru-RU') + ' ₽',
-        what: taskWhatEl.value.trim()
-      });
-      try { localStorage.setItem('n1ghtixx_dev_orders', JSON.stringify(devOrders)); } catch (_) {}
-      renderDevOrders();
-    });
-
-    document.getElementById('clearOrdersBtn')?.addEventListener('click', () => {
-      devOrders = [];
-      try { localStorage.removeItem('n1ghtixx_dev_orders'); } catch (_) {}
-      renderDevOrders();
-    });
-
-    document.getElementById('closeDevBtn')?.addEventListener('click', () => {
-      devDrawerEl.classList.remove('open');
-    });
-
-    document.getElementById('presetSiteBtn')?.addEventListener('click', () => {
-      workTypeEl.value = 'site';
-      complexityEl.value = 'low';
-      taskWhatEl.value = 'небольшой сайт-визитка или страница под задачу с формой';
-      taskDetailsEl.value = 'тёмный стиль, аккуратный вид на телефоне, срок 1–2 дня';
-      recalc();
-      refreshDevPreview();
-    });
-
-    document.getElementById('presetAppBtn')?.addEventListener('click', () => {
-      workTypeEl.value = 'app';
-      complexityEl.value = 'high';
-      taskWhatEl.value = 'приложение с расписанием и локальным сохранением данных';
-      taskDetailsEl.value = 'понимаю, что займёт больше времени и возможен отказ при высокой сложности';
-      recalc();
-      refreshDevPreview();
-    });
-
-    document.getElementById('copyPayloadBtn')?.addEventListener('click', async () => {
-      const txt = buildOrderMessage();
-      try {
-        await navigator.clipboard.writeText(txt);
-      } catch (_) {}
-      refreshDevPreview();
-    });
-
-    document.getElementById('clearFormBtn')?.addEventListener('click', () => {
-      taskWhatEl.value = '';
-      taskDetailsEl.value = '';
-      recalc();
-      refreshDevPreview();
-    });
-
-    renderDevOrders();
-
-    workTypeEl.addEventListener('change', refreshDevPreview);
-    complexityEl.addEventListener('change', refreshDevPreview);
-    taskWhatEl.addEventListener('input', refreshDevPreview);
-    taskDetailsEl.addEventListener('input', refreshDevPreview);
-
   </script>
 </body>
 </html>
